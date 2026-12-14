@@ -1,4 +1,4 @@
-// Wanderlust & Ink | 拾光旅記 — Interactive Bilingual App (1995–2026)
+// Ravel · Wanderlust & Ink | 拾光旅記 — Interactive Bilingual App
 (function () {
   "use strict";
 
@@ -9,8 +9,6 @@
   };
 
   const CATEGORIES = ["all", "asia", "mideast", "europe", "americas"];
-  const REGIONS = ["all", "asia", "mideast", "europe", "americas", "oceania_africa"];
-  const DECADES = ["all", "2020s", "2010s", "2000s", "1990s"];
 
   const state = {
     lang: loadStoredLang(),
@@ -19,16 +17,8 @@
     search: "",
     savedOnly: false,
     savedIds: loadSavedIds(),
-    activePostId: null,
-    atlasView: "regions",
-    atlasRegion: "all",
-    atlasDecade: "all",
-    atlasSearch: "",
-    selectedCountryCode: null
+    activePostId: null
   };
-
-  // Precompute country visit map from TRAVEL_TIMELINE
-  const countryStatsMap = buildCountryStatsMap();
 
   const els = {
     brandName: document.getElementById("brand-name"),
@@ -43,15 +33,6 @@
     savedCountPill: document.getElementById("saved-count-pill"),
     mobileSavedCountPill: document.getElementById("mobile-saved-count-pill"),
     heroCard: document.getElementById("hero-card"),
-    atlasTabRegions: document.getElementById("atlas-tab-regions"),
-    atlasTabTimeline: document.getElementById("atlas-tab-timeline"),
-    atlasFilterPills: document.getElementById("atlas-filter-pills"),
-    atlasSearchInput: document.getElementById("atlas-search-input"),
-    atlasSearchClear: document.getElementById("atlas-search-clear"),
-    atlasStatusCount: document.getElementById("atlas-status-count"),
-    countryDetailBanner: document.getElementById("country-detail-banner"),
-    atlasRegionsGrid: document.getElementById("atlas-regions-grid"),
-    atlasTimelineList: document.getElementById("atlas-timeline-list"),
     feedTitle: document.getElementById("feed-title"),
     feedSubtitle: document.getElementById("feed-subtitle"),
     categoryTabs: document.getElementById("category-tabs"),
@@ -62,10 +43,6 @@
     postsGrid: document.getElementById("posts-grid"),
     emptyState: document.getElementById("empty-state"),
     resetFiltersBtn: document.getElementById("reset-filters-btn"),
-    statCountries: document.getElementById("stat-countries"),
-    statSpan: document.getElementById("stat-span"),
-    statContinents: document.getElementById("stat-continents"),
-    statVisits: document.getElementById("stat-visits"),
     newsletterForm: document.getElementById("newsletter-form"),
     newsletterEmail: document.getElementById("newsletter-email"),
     newsletterFeedback: document.getElementById("newsletter-feedback"),
@@ -124,32 +101,6 @@
     safeSetStorage(STORAGE_KEYS.saved, JSON.stringify(state.savedIds));
   }
 
-  function buildCountryStatsMap() {
-    const map = new Map();
-    Object.entries(window.COUNTRIES_CATALOG).forEach(([code, meta]) => {
-      map.set(code, {
-        code,
-        ...meta,
-        visits: []
-      });
-    });
-
-    window.TRAVEL_TIMELINE.forEach((yearObj) => {
-      yearObj.entries.forEach((entry) => {
-        const record = map.get(entry.code);
-        if (record) {
-          record.visits.push({
-            year: yearObj.year,
-            detail: entry.detail || null,
-            transferOnly: Boolean(entry.transferOnly)
-          });
-        }
-      });
-    });
-
-    return map;
-  }
-
   function t(path) {
     const parts = path.split(".");
     let cur = window.I18N[state.lang];
@@ -185,7 +136,6 @@
     els.searchInput.placeholder = t("controls.searchPlaceholder");
     els.searchInput.setAttribute("aria-label", t("controls.searchAria"));
     els.searchClear.setAttribute("aria-label", t("controls.clearSearch"));
-    els.atlasSearchInput.placeholder = t("atlas.searchAtlasPlaceholder");
     els.newsletterEmail.placeholder = t("newsletter.placeholder");
 
     document.querySelectorAll("[data-i18n]").forEach((node) => {
@@ -195,19 +145,6 @@
         node.textContent = val;
       }
     });
-  }
-
-  function renderAboutStats() {
-    const totalCountries = countryStatsMap.size;
-    let totalVisits = 0;
-    countryStatsMap.forEach((item) => {
-      totalVisits += item.visits.length;
-    });
-
-    els.statCountries.textContent = String(totalCountries);
-    els.statSpan.textContent = "31";
-    els.statContinents.textContent = "6";
-    els.statVisits.textContent = String(totalVisits);
   }
 
   function updateSavedCounters() {
@@ -284,209 +221,6 @@
     `;
   }
 
-  /* ---------- Travel Atlas & 1995-2026 Chronology ---------- */
-  function renderAtlas() {
-    const isRegions = state.atlasView === "regions";
-    els.atlasTabRegions.classList.toggle("is-active", isRegions);
-    els.atlasTabTimeline.classList.toggle("is-active", !isRegions);
-    els.atlasRegionsGrid.hidden = !isRegions;
-    els.atlasTimelineList.hidden = isRegions;
-    els.atlasSearchClear.hidden = state.atlasSearch.length === 0;
-
-    renderAtlasPills();
-    renderCountryDetailBanner();
-
-    if (isRegions) {
-      renderAtlasRegionsGrid();
-    } else {
-      renderAtlasTimeline();
-    }
-  }
-
-  function renderAtlasPills() {
-    if (state.atlasView === "regions") {
-      const counts = { all: countryStatsMap.size };
-      REGIONS.slice(1).forEach((r) => {
-        counts[r] = Array.from(countryStatsMap.values()).filter((c) => c.region === r).length;
-      });
-
-      els.atlasFilterPills.innerHTML = REGIONS.map((region) => {
-        const active = state.atlasRegion === region;
-        const label = region === "all" ? t("atlas.filterAllRegions") : t(`atlas.regions.${region}`);
-        return `
-          <button type="button" class="atlas-pill ${active ? "is-active" : ""}" data-atlas-region="${region}">
-            <span>${escapeHtml(label)}</span>
-            <span class="atlas-pill-count">${counts[region]}</span>
-          </button>
-        `;
-      }).join("");
-    } else {
-      els.atlasFilterPills.innerHTML = DECADES.map((decade) => {
-        const active = state.atlasDecade === decade;
-        return `
-          <button type="button" class="atlas-pill ${active ? "is-active" : ""}" data-atlas-decade="${decade}">
-            <span>${escapeHtml(t(`atlas.decades.${decade}`))}</span>
-          </button>
-        `;
-      }).join("");
-    }
-  }
-
-  function renderCountryDetailBanner() {
-    if (!state.selectedCountryCode) {
-      els.countryDetailBanner.hidden = true;
-      els.countryDetailBanner.innerHTML = "";
-      return;
-    }
-
-    const country = countryStatsMap.get(state.selectedCountryCode);
-    if (!country) {
-      els.countryDetailBanner.hidden = true;
-      return;
-    }
-
-    const lang = state.lang;
-    const relatedPost = window.BLOG_POSTS.find((p) => p.countryCode === country.code);
-
-    const yearsHtml = country.visits
-      .map((v) => {
-        const detailText = v.detail ? ` (${v.detail[lang]})` : "";
-        return `<span class="year-chip ${v.transferOnly ? "is-transfer" : ""}">${escapeHtml(v.year + detailText)}</span>`;
-      })
-      .join("");
-
-    els.countryDetailBanner.hidden = false;
-    els.countryDetailBanner.innerHTML = `
-      <div class="country-detail-info">
-        <div class="country-detail-title">
-          <span class="stamp-code">${escapeHtml(country.code)}</span>
-          <strong>${escapeHtml(country[lang])}</strong>
-          <span class="country-visit-badge">&middot; ${country.visits.length} ${escapeHtml(t("atlas.visitsUnit"))}</span>
-        </div>
-        <div class="country-detail-years">
-          ${yearsHtml}
-        </div>
-      </div>
-      <div class="country-detail-actions">
-        ${
-          relatedPost
-            ? `<button type="button" class="primary-btn" data-open-id="${relatedPost.id}">
-                ${escapeHtml(t("feed.readStory"))} &rarr;
-              </button>`
-            : ""
-        }
-        <button type="button" class="ghost-btn" id="clear-country-selection">
-          ${escapeHtml(t("atlas.clearSelection"))}
-        </button>
-      </div>
-    `;
-  }
-
-  function renderAtlasRegionsGrid() {
-    const lang = state.lang;
-    const q = state.atlasSearch.trim().toLowerCase();
-
-    const countries = Array.from(countryStatsMap.values())
-      .filter((item) => {
-        if (state.atlasRegion !== "all" && item.region !== state.atlasRegion) return false;
-        if (q) {
-          const yearsStr = item.visits.map((v) => `${v.year} ${v.detail ? v.detail.zh + " " + v.detail.en : ""}`).join(" ");
-          const hay = `${item.code} ${item.zh} ${item.en} ${yearsStr}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      })
-      .sort((a, b) => b.visits.length - a.visits.length || a.en.localeCompare(b.en));
-
-    els.atlasStatusCount.textContent = t("atlas.countriesMatched").replace("{count}", String(countries.length));
-
-    els.atlasRegionsGrid.innerHTML = countries
-      .map((item) => {
-        const selected = state.selectedCountryCode === item.code;
-        const previewYears = item.visits.slice(0, 4);
-        const remaining = item.visits.length - previewYears.length;
-        return `
-          <button type="button" class="country-card ${selected ? "is-selected" : ""}" data-select-country="${item.code}">
-            <div class="country-card-top">
-              <span class="stamp-code">${escapeHtml(item.code)}</span>
-              <span class="country-visit-badge">${item.visits.length} ${escapeHtml(t("atlas.visitsUnit"))}</span>
-            </div>
-            <strong class="country-name">${escapeHtml(item[lang])}</strong>
-            <div class="country-years-preview">
-              ${previewYears
-                .map(
-                  (v) =>
-                    `<span class="year-chip ${v.transferOnly ? "is-transfer" : ""}">${escapeHtml(v.year)}${
-                      v.transferOnly ? ` · ${escapeHtml(t("atlas.transferTag"))}` : ""
-                    }</span>`
-                )
-                .join("")}
-              ${remaining > 0 ? `<span class="year-chip">+${remaining}</span>` : ""}
-            </div>
-          </button>
-        `;
-      })
-      .join("");
-  }
-
-  function renderAtlasTimeline() {
-    const lang = state.lang;
-    const q = state.atlasSearch.trim().toLowerCase();
-
-    const filteredYears = window.TRAVEL_TIMELINE.filter((yearObj) => {
-      if (state.atlasDecade !== "all" && yearObj.decade !== state.atlasDecade) return false;
-      if (q) {
-        const entriesText = yearObj.entries
-          .map((e) => {
-            const meta = countryStatsMap.get(e.code);
-            return `${e.code} ${meta ? meta.zh + " " + meta.en : ""} ${e.detail ? e.detail.zh + " " + e.detail.en : ""}`;
-          })
-          .join(" ");
-        const hay = `${yearObj.year} ${entriesText}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    els.atlasStatusCount.textContent = t("atlas.yearsMatched").replace("{count}", String(filteredYears.length));
-
-    els.atlasTimelineList.innerHTML = filteredYears
-      .map((yearObj) => {
-        const chipsHtml = yearObj.entries
-          .map((entry) => {
-            const meta = countryStatsMap.get(entry.code);
-            const name = meta ? meta[lang] : entry.code;
-            const selected = state.selectedCountryCode === entry.code;
-            const detailStr = entry.detail ? `(${entry.detail[lang]})` : "";
-            return `
-              <button
-                type="button"
-                class="timeline-entry-btn ${selected ? "is-selected" : ""} ${entry.transferOnly ? "is-transfer" : ""}"
-                data-select-country="${entry.code}"
-              >
-                <span>${escapeHtml(name)}</span>
-                ${detailStr ? `<span class="timeline-entry-detail">${escapeHtml(detailStr)}</span>` : ""}
-              </button>
-            `;
-          })
-          .join("");
-
-        return `
-          <div class="timeline-row">
-            <div class="timeline-year-col">
-              <strong class="timeline-year-badge">${escapeHtml(yearObj.year)}</strong>
-              <span class="timeline-year-count">${yearObj.entries.length} ${escapeHtml(lang === "zh" ? "筆足跡" : "stops")}</span>
-            </div>
-            <div class="timeline-entries">
-              ${chipsHtml}
-            </div>
-          </div>
-        `;
-      })
-      .join("");
-  }
-
-  /* ---------- Stories Feed ---------- */
   function getFilteredPosts() {
     const q = state.search.trim().toLowerCase();
     return window.BLOG_POSTS.filter((post) => {
@@ -504,9 +238,7 @@
           post.excerpt.zh,
           post.excerpt.en,
           post.location.zh,
-          post.location.en,
-          post.yearsVisited.zh,
-          post.yearsVisited.en
+          post.location.en
         ]
           .join(" ")
           .toLowerCase();
@@ -598,7 +330,6 @@
       .join("");
   }
 
-  /* ---------- Full Article Reader ---------- */
   function openArticle(postId, updateHash = true) {
     const post = getPostById(postId);
     if (!post) return;
@@ -678,8 +409,8 @@
           <strong>${escapeHtml(post.location[lang])}</strong>
         </div>
         <div class="reader-meta-item">
-          <small>${escapeHtml(t("article.yearsVisited"))}</small>
-          <strong>${escapeHtml(post.yearsVisited[lang])}</strong>
+          <small>${escapeHtml(t("article.bestSeason"))}</small>
+          <strong>${escapeHtml(post.bestSeason[lang])}</strong>
         </div>
         <div class="reader-meta-item">
           <small>${escapeHtml(t("article.duration"))}</small>
@@ -736,10 +467,8 @@
   function renderAll() {
     applyTheme();
     applyStaticTranslations();
-    renderAboutStats();
     updateSavedCounters();
     renderHero();
-    renderAtlas();
     renderCategoryTabs();
     renderPostsFeed();
     if (state.activePostId) {
@@ -773,7 +502,6 @@
       .replace(/'/g, "&#39;");
   }
 
-  // Event Bindings
   function bindEvents() {
     els.langToggle.addEventListener("click", switchLanguage);
     els.readerLangToggle.addEventListener("click", switchLanguage);
@@ -811,62 +539,7 @@
       renderPostsFeed();
     });
 
-    // Atlas view switching & filtering
-    els.atlasTabRegions.addEventListener("click", () => {
-      state.atlasView = "regions";
-      renderAtlas();
-    });
-
-    els.atlasTabTimeline.addEventListener("click", () => {
-      state.atlasView = "timeline";
-      renderAtlas();
-    });
-
-    els.atlasFilterPills.addEventListener("click", (e) => {
-      const regionBtn = e.target.closest("[data-atlas-region]");
-      if (regionBtn) {
-        state.atlasRegion = regionBtn.getAttribute("data-atlas-region");
-        renderAtlas();
-        return;
-      }
-
-      const decadeBtn = e.target.closest("[data-atlas-decade]");
-      if (decadeBtn) {
-        state.atlasDecade = decadeBtn.getAttribute("data-atlas-decade");
-        renderAtlas();
-      }
-    });
-
-    els.atlasSearchInput.addEventListener("input", (e) => {
-      state.atlasSearch = e.target.value;
-      renderAtlas();
-    });
-
-    els.atlasSearchClear.addEventListener("click", () => {
-      state.atlasSearch = "";
-      els.atlasSearchInput.value = "";
-      renderAtlas();
-      els.atlasSearchInput.focus();
-    });
-
     document.addEventListener("click", (e) => {
-      const selectCountryBtn = e.target.closest("[data-select-country]");
-      if (selectCountryBtn) {
-        const code = selectCountryBtn.getAttribute("data-select-country");
-        state.selectedCountryCode = state.selectedCountryCode === code ? null : code;
-        renderAtlas();
-        if (state.selectedCountryCode) {
-          els.countryDetailBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-        return;
-      }
-
-      if (e.target.closest("#clear-country-selection")) {
-        state.selectedCountryCode = null;
-        renderAtlas();
-        return;
-      }
-
       const bookmarkBtn = e.target.closest("[data-bookmark-id]");
       if (bookmarkBtn) {
         e.stopPropagation();
@@ -918,7 +591,7 @@
       try {
         await navigator.clipboard.writeText(url);
       } catch {
-        // Fallback ignored for local file:// contexts without clipboard permission
+        // Ignore clipboard errors in restricted contexts
       }
       els.readerShareBtn.textContent = t("article.copied");
       setTimeout(() => {

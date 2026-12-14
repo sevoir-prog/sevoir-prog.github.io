@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ravel 的拾光旅記 | Ravel's Wanderlust &amp; Ink — 1995–2026 中英雙語旅遊部落格</title>
-  <meta name="description" content="A bilingual Traditional Chinese & English travel journal chronicling 1995–2026 journeys across 59 countries and territories." />
+  <title>Ravel · 拾光旅記 | Wanderlust &amp; Ink — 中英雙語旅遊部落格</title>
+  <meta name="description" content="Ravel's bilingual Traditional Chinese & English travel journal featuring slow journeys, destination guides, and photography." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -23,18 +23,17 @@
         </span>
         <span class="brand-text">
           <strong id="brand-name">Ravel · 拾光旅記</strong>
-          <small id="brand-sub">Wanderlust &amp; Ink · 1995–2026</small>
+          <small id="brand-sub">Wanderlust &amp; Ink</small>
         </span>
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="#atlas" data-i18n="nav.atlas">世界足跡</a>
         <a href="#stories" data-i18n="nav.stories">旅途故事</a>
         <button type="button" class="nav-saved-btn" id="nav-saved-btn">
           <span data-i18n="nav.saved">我的收藏</span>
           <span class="saved-count-pill" id="saved-count-pill">0</span>
         </button>
-        <a href="#about" data-i18n="nav.about">關於這段旅程</a>
+        <a href="#about" data-i18n="nav.about">關於 Ravel</a>
         <a href="#newsletter" data-i18n="nav.subscribe">訂閱電子報</a>
       </nav>
 
@@ -73,13 +72,12 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <div class="container mobile-drawer-inner">
-        <a href="#atlas" class="mobile-nav-link" data-i18n="nav.atlas">世界足跡</a>
         <a href="#stories" class="mobile-nav-link" data-i18n="nav.stories">旅途故事</a>
         <button type="button" class="mobile-nav-link mobile-saved-trigger" id="mobile-saved-btn">
           <span data-i18n="nav.saved">我的收藏</span>
           <span class="saved-count-pill" id="mobile-saved-count-pill">0</span>
         </button>
-        <a href="#about" class="mobile-nav-link" data-i18n="nav.about">關於這段旅程</a>
+        <a href="#about" class="mobile-nav-link" data-i18n="nav.about">關於 Ravel</a>
         <a href="#newsletter" class="mobile-nav-link" data-i18n="nav.subscribe">訂閱電子報</a>
       </div>
     </div>
@@ -95,64 +93,12 @@
       </div>
     </section>
 
-    <!-- 1995-2026 Interactive Travel Atlas & Chronology -->
-    <section class="atlas-section" id="atlas">
-      <div class="container">
-        <div class="atlas-shell">
-          <div class="section-header split-header">
-            <div>
-              <p class="eyebrow" data-i18n="atlas.eyebrow">1995–2026 世界足跡與旅行年表 · TRAVEL ATLAS &amp; CHRONOLOGY</p>
-              <h2 class="section-title" data-i18n="atlas.title">三十一年，跨越六大洲的行旅地圖</h2>
-              <p class="section-subtitle" data-i18n="atlas.subtitle">從 1995 年名古屋與京都的第一趟遠行，到 2026 年的持續出發。切換視角探索去過的國家與年份紀錄。</p>
-            </div>
-
-            <div class="atlas-view-switch" role="tablist" aria-label="Atlas view">
-              <button type="button" class="atlas-view-btn is-active" id="atlas-tab-regions" data-atlas-view="regions" data-i18n="atlas.tabRegions">依洲別瀏覽國家</button>
-              <button type="button" class="atlas-view-btn" id="atlas-tab-timeline" data-atlas-view="timeline" data-i18n="atlas.tabTimeline">1995–2026 年度年表</button>
-            </div>
-          </div>
-
-          <!-- Atlas Toolbar -->
-          <div class="atlas-toolbar">
-            <div class="atlas-pills" id="atlas-filter-pills">
-              <!-- Populated dynamically: region pills or decade pills -->
-            </div>
-            <div class="search-box atlas-search-box">
-              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <input type="search" id="atlas-search-input" placeholder="篩選國家或年份（如：Iran、2013、日本）..." />
-              <button type="button" class="search-clear" id="atlas-search-clear" hidden aria-label="Clear">&times;</button>
-            </div>
-          </div>
-
-          <div class="atlas-status-row">
-            <span class="results-count" id="atlas-status-count"></span>
-          </div>
-
-          <!-- Selected Country Detail Drawer -->
-          <div class="country-detail-banner" id="country-detail-banner" hidden></div>
-
-          <!-- Regions / Countries Grid View -->
-          <div class="atlas-regions-grid" id="atlas-regions-grid">
-            <!-- Populated dynamically by app.js -->
-          </div>
-
-          <!-- Year-by-Year 1995-2026 Chronology View -->
-          <div class="atlas-timeline-list" id="atlas-timeline-list" hidden>
-            <!-- Populated dynamically by app.js -->
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Stories Feed & Filter Controls -->
     <section class="stories-section" id="stories">
       <div class="container">
         <div class="section-header">
           <p class="eyebrow" id="feed-eyebrow" data-i18n="feed.eyebrow">精選遊記 · FEATURED STORIES</p>
-          <h2 class="section-title" id="feed-title" data-i18n="feed.title">把三十一年的風聲，寫成慢下來的句子</h2>
+          <h2 class="section-title" id="feed-title" data-i18n="feed.title">把世界的風聲，寫成慢下來的句子</h2>
           <p class="section-subtitle" id="feed-subtitle" hidden></p>
         </div>
 
@@ -170,7 +116,7 @@
             <input
               type="search"
               id="search-input"
-              placeholder="搜尋目的地、國家、年份..."
+              placeholder="搜尋目的地、關鍵字..."
               aria-label="搜尋文章"
             />
             <button type="button" class="search-clear" id="search-clear" hidden aria-label="清除搜尋">
@@ -206,7 +152,7 @@
       </div>
     </section>
 
-    <!-- About This Journey -->
+    <!-- About Ravel -->
     <section class="about-section" id="about">
       <div class="container">
         <div class="about-card">
@@ -214,34 +160,34 @@
             <div class="about-photo-frame">
               <img src="assets/images/author-flatlay.jpg" alt="Traveler's film camera, notebook, and coffee flatlay" loading="lazy" />
               <div class="about-badge">
-                <span>RAVEL · 1995–2026 LOGBOOK</span>
-                <span>BILINGUAL ARCHIVE</span>
+                <span>RAVEL · FIELD NOTES</span>
+                <span>BILINGUAL JOURNAL</span>
               </div>
             </div>
           </div>
 
           <div class="about-content">
-            <p class="eyebrow" data-i18n="about.eyebrow">關於這段旅程 · 1995–2026</p>
-            <h2 class="section-title" data-i18n="about.title">從 1995 年關西出發，用三十一年走讀世界</h2>
+            <p class="eyebrow" data-i18n="about.eyebrow">關於作者 · ABOUT RAVEL</p>
+            <h2 class="section-title" data-i18n="about.title">嗨，我是 Ravel——以雙語文字與光影記錄旅途風景</h2>
             <p class="about-bio" data-i18n="about.bio1"></p>
             <p class="about-bio" data-i18n="about.bio2"></p>
 
             <div class="stats-row">
               <div class="stat-item">
-                <strong id="stat-countries">53</strong>
-                <span data-i18n="about.statCountries">國家與地區</span>
+                <strong>2x</strong>
+                <span data-i18n="about.statLanguage">雙語同步書寫</span>
               </div>
               <div class="stat-item">
-                <strong id="stat-span">31</strong>
-                <span data-i18n="about.statSpan">跨度年份 (1995–2026)</span>
+                <strong>5</strong>
+                <span data-i18n="about.statStories">深度主題篇章</span>
               </div>
               <div class="stat-item">
-                <strong id="stat-continents">6</strong>
-                <span data-i18n="about.statContinents">涉足洲別</span>
+                <strong>35mm</strong>
+                <span data-i18n="about.statStyle">底片與數位紀實</span>
               </div>
               <div class="stat-item">
-                <strong id="stat-visits">216</strong>
-                <span data-i18n="about.statVisits">年度累積造訪人次</span>
+                <strong>Slow</strong>
+                <span data-i18n="about.statFocus">文化・山海・慢旅</span>
               </div>
             </div>
           </div>
@@ -280,7 +226,7 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <strong id="footer-brand-name">Ravel · 拾光旅記 · Wanderlust &amp; Ink</strong>
-        <p data-i18n="footer.tagline">1995–2026 · 在時區之間拾起光影，寫給每一個仍在路上的靈魂。</p>
+        <p data-i18n="footer.tagline">在時區之間拾起光影，寫給每一個仍在路上的靈魂。</p>
       </div>
 
       <div class="footer-meta">
@@ -319,7 +265,6 @@
   </div>
 
   <script src="data/i18n.js"></script>
-  <script src="data/travels.js"></script>
   <script src="data/posts.js"></script>
   <script src="app.js"></script>
 </body>
