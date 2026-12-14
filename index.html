@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ravel 的拾光旅記 | Ravel's Wanderlust &amp; Ink — 1995–2026 中英雙語旅遊部落格</title>
+  <meta name="description" content="A bilingual Traditional Chinese & English travel journal chronicling 1995–2026 journeys across 59 countries and territories." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-link" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="brand-name">Ravel · 拾光旅記</strong>
+          <small id="brand-sub">Wanderlust &amp; Ink · 1995–2026</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#atlas" data-i18n="nav.atlas">世界足跡</a>
+        <a href="#stories" data-i18n="nav.stories">旅途故事</a>
+        <button type="button" class="nav-saved-btn" id="nav-saved-btn">
+          <span data-i18n="nav.saved">我的收藏</span>
+          <span class="saved-count-pill" id="saved-count-pill">0</span>
+        </button>
+        <a href="#about" data-i18n="nav.about">關於這段旅程</a>
+        <a href="#newsletter" data-i18n="nav.subscribe">訂閱電子報</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="切換深淺色模式">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">
+          <span class="lang-globe" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </span>
+          <span id="lang-label">EN</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn icon-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#atlas" class="mobile-nav-link" data-i18n="nav.atlas">世界足跡</a>
+        <a href="#stories" class="mobile-nav-link" data-i18n="nav.stories">旅途故事</a>
+        <button type="button" class="mobile-nav-link mobile-saved-trigger" id="mobile-saved-btn">
+          <span data-i18n="nav.saved">我的收藏</span>
+          <span class="saved-count-pill" id="mobile-saved-count-pill">0</span>
+        </button>
+        <a href="#about" class="mobile-nav-link" data-i18n="nav.about">關於這段旅程</a>
+        <a href="#newsletter" class="mobile-nav-link" data-i18n="nav.subscribe">訂閱電子報</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Featured Dispatch -->
+    <section class="hero-section" id="hero-section" aria-label="Featured Story">
+      <div class="container">
+        <div class="hero-card" id="hero-card">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 1995-2026 Interactive Travel Atlas & Chronology -->
+    <section class="atlas-section" id="atlas">
+      <div class="container">
+        <div class="atlas-shell">
+          <div class="section-header split-header">
+            <div>
+              <p class="eyebrow" data-i18n="atlas.eyebrow">1995–2026 世界足跡與旅行年表 · TRAVEL ATLAS &amp; CHRONOLOGY</p>
+              <h2 class="section-title" data-i18n="atlas.title">三十一年，跨越六大洲的行旅地圖</h2>
+              <p class="section-subtitle" data-i18n="atlas.subtitle">從 1995 年名古屋與京都的第一趟遠行，到 2026 年的持續出發。切換視角探索去過的國家與年份紀錄。</p>
+            </div>
+
+            <div class="atlas-view-switch" role="tablist" aria-label="Atlas view">
+              <button type="button" class="atlas-view-btn is-active" id="atlas-tab-regions" data-atlas-view="regions" data-i18n="atlas.tabRegions">依洲別瀏覽國家</button>
+              <button type="button" class="atlas-view-btn" id="atlas-tab-timeline" data-atlas-view="timeline" data-i18n="atlas.tabTimeline">1995–2026 年度年表</button>
+            </div>
+          </div>
+
+          <!-- Atlas Toolbar -->
+          <div class="atlas-toolbar">
+            <div class="atlas-pills" id="atlas-filter-pills">
+              <!-- Populated dynamically: region pills or decade pills -->
+            </div>
+            <div class="search-box atlas-search-box">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="atlas-search-input" placeholder="篩選國家或年份（如：Iran、2013、日本）..." />
+              <button type="button" class="search-clear" id="atlas-search-clear" hidden aria-label="Clear">&times;</button>
+            </div>
+          </div>
+
+          <div class="atlas-status-row">
+            <span class="results-count" id="atlas-status-count"></span>
+          </div>
+
+          <!-- Selected Country Detail Drawer -->
+          <div class="country-detail-banner" id="country-detail-banner" hidden></div>
+
+          <!-- Regions / Countries Grid View -->
+          <div class="atlas-regions-grid" id="atlas-regions-grid">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <!-- Year-by-Year 1995-2026 Chronology View -->
+          <div class="atlas-timeline-list" id="atlas-timeline-list" hidden>
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stories Feed & Filter Controls -->
+    <section class="stories-section" id="stories">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" id="feed-eyebrow" data-i18n="feed.eyebrow">精選遊記 · FEATURED STORIES</p>
+          <h2 class="section-title" id="feed-title" data-i18n="feed.title">把三十一年的風聲，寫成慢下來的句子</h2>
+          <p class="section-subtitle" id="feed-subtitle" hidden></p>
+        </div>
+
+        <!-- Toolbar: Category Tabs + Search -->
+        <div class="feed-toolbar">
+          <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Story categories">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="搜尋目的地、國家、年份..."
+              aria-label="搜尋文章"
+            />
+            <button type="button" class="search-clear" id="search-clear" hidden aria-label="清除搜尋">
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <div class="feed-status-bar">
+          <span id="results-count" class="results-count"></span>
+          <button type="button" class="text-link-btn" id="toggle-saved-view" hidden></button>
+        </div>
+
+        <!-- Articles Grid -->
+        <div class="posts-grid" id="posts-grid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M16 16s-1.5-2-4-2-4 2-4 2"></path>
+              <line x1="9" y1="9" x2="9.01" y2="9"></line>
+              <line x1="15" y1="9" x2="15.01" y2="9"></line>
+            </svg>
+          </div>
+          <h3 data-i18n="feed.emptyTitle">找不到符合條件的旅程</h3>
+          <p data-i18n="feed.emptyDesc">試試其他關鍵字，或切換回「全部探索」瀏覽所有目的地故事。</p>
+          <button type="button" class="primary-btn" id="reset-filters-btn" data-i18n="feed.resetFilters">重設所有篩選</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About This Journey -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="about-card">
+          <div class="about-visual">
+            <div class="about-photo-frame">
+              <img src="assets/images/author-flatlay.jpg" alt="Traveler's film camera, notebook, and coffee flatlay" loading="lazy" />
+              <div class="about-badge">
+                <span>RAVEL · 1995–2026 LOGBOOK</span>
+                <span>BILINGUAL ARCHIVE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content">
+            <p class="eyebrow" data-i18n="about.eyebrow">關於這段旅程 · 1995–2026</p>
+            <h2 class="section-title" data-i18n="about.title">從 1995 年關西出發，用三十一年走讀世界</h2>
+            <p class="about-bio" data-i18n="about.bio1"></p>
+            <p class="about-bio" data-i18n="about.bio2"></p>
+
+            <div class="stats-row">
+              <div class="stat-item">
+                <strong id="stat-countries">53</strong>
+                <span data-i18n="about.statCountries">國家與地區</span>
+              </div>
+              <div class="stat-item">
+                <strong id="stat-span">31</strong>
+                <span data-i18n="about.statSpan">跨度年份 (1995–2026)</span>
+              </div>
+              <div class="stat-item">
+                <strong id="stat-continents">6</strong>
+                <span data-i18n="about.statContinents">涉足洲別</span>
+              </div>
+              <div class="stat-item">
+                <strong id="stat-visits">216</strong>
+                <span data-i18n="about.statVisits">年度累積造訪人次</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Postcard Section -->
+    <section class="newsletter-section" id="newsletter">
+      <div class="container">
+        <div class="newsletter-card">
+          <div class="newsletter-copy">
+            <p class="eyebrow" data-i18n="newsletter.eyebrow">旅人明信片 · DISPATCHES</p>
+            <h2 class="section-title" data-i18n="newsletter.title">每月寄出一封來自遠方的明信片</h2>
+            <p class="newsletter-desc" data-i18n="newsletter.desc"></p>
+          </div>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <div class="newsletter-input-group">
+              <input
+                type="email"
+                id="newsletter-email"
+                placeholder="輸入你的 Email 信箱..."
+                required
+              />
+              <button type="submit" class="primary-btn" id="newsletter-submit" data-i18n="newsletter.button">訂閱旅人筆記</button>
+            </div>
+            <p class="newsletter-feedback" id="newsletter-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong id="footer-brand-name">Ravel · 拾光旅記 · Wanderlust &amp; Ink</strong>
+        <p data-i18n="footer.tagline">1995–2026 · 在時區之間拾起光影，寫給每一個仍在路上的靈魂。</p>
+      </div>
+
+      <div class="footer-meta">
+        <p id="footer-copyright" data-i18n="footer.copyright"></p>
+        <a href="#top" class="back-to-top" data-i18n="footer.backToTop">回到頂端 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full Article Reader Modal -->
+  <div class="reader-modal" id="reader-modal" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
+    <div class="reader-backdrop" id="reader-backdrop"></div>
+    <div class="reader-panel" id="reader-panel">
+      <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" id="reading-progress-bar"></div>
+      </div>
+
+      <div class="reader-topbar">
+        <button type="button" class="ghost-btn reader-back-btn" id="reader-close-btn">
+          &larr; <span data-i18n="article.backToList">返回所有遊記</span>
+        </button>
+
+        <div class="reader-topbar-actions">
+          <button type="button" class="lang-toggle reader-lang-btn" id="reader-lang-toggle" aria-label="Switch language">
+            <span id="reader-lang-label">EN</span>
+          </button>
+          <button type="button" class="ghost-btn" id="reader-share-btn"></button>
+          <button type="button" class="ghost-btn" id="reader-bookmark-btn"></button>
+        </div>
+      </div>
+
+      <article class="reader-article" id="reader-article">
+        <!-- Populated dynamically by app.js -->
+      </article>
+    </div>
+  </div>
+
+  <script src="data/i18n.js"></script>
+  <script src="data/travels.js"></script>
+  <script src="data/posts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
